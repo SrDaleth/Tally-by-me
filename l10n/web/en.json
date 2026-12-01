@@ -124,14 +124,14 @@
     "at": "Back up every day at",
     "on": "Auto backup on · daily at {{time}}",
     "found": {
-      "title": "This folder already has a Tally backup",
+      "title": "This folder already has a AppTrackerProgress backup",
       "body": "Restore it on this phone, or overwrite it with this phone's data?",
       "overwriteQ": "Overwrite this backup?",
       "overwriteBody": "This backup's data will be lost, replaced by this phone's."
     },
     "badFile": {
-      "title": "Tally can't read the backup in this folder",
-      "cantRead": "It may be damaged, or made by a newer version of Tally.",
+      "title": "AppTrackerProgress can't read the backup in this folder",
+      "cantRead": "It may be damaged, or made by a newer version of AppTrackerProgress.",
       "other": "Choose another folder",
       "overwriteBody": "It can't be read, so whatever it holds will be lost."
     },
@@ -140,12 +140,12 @@
     "done": "Backed up",
     "lostAsk": {
       "title": "Auto backup can't reach its folder",
-      "body": "On a new phone, or after reinstalling, Tally needs the backup folder picked again. Until then nothing is backed up.",
+      "body": "On a new phone, or after reinstalling, AppTrackerProgress needs the backup folder picked again. Until then nothing is backed up.",
       "ok": "Choose folder"
     },
     "nudge": {
       "title": "Keep your data safe?",
-      "body": "Turn on the daily backup: Tally keeps a copy in a folder you pick, so nothing is lost with the phone.",
+      "body": "Turn on the daily backup: AppTrackerProgress keeps a copy in a folder you pick, so nothing is lost with the phone.",
       "ok": "Turn on"
     },
     "overwrite": "Overwrite"
@@ -153,7 +153,7 @@
   "data": {
     "saveFailed": {
       "title": "Couldn't save on this phone",
-      "body": "Tally's storage on this phone is full or blocked, so this change may be lost when Tally closes. Save a backup file now to keep everything."
+      "body": "AppTrackerProgress's storage on this phone is full or blocked, so this change may be lost when AppTrackerProgress closes. Save a backup file now to keep everything."
     },
     "unreadable": {
       "title": "Couldn't open your saved data",
@@ -162,7 +162,7 @@
     },
     "kept": {
       "title": "Unreadable data kept",
-      "body": "Saved data Tally couldn’t open is kept on this phone. Save it as a file to keep it, or delete it.",
+      "body": "Saved data AppTrackerProgress couldn’t open is kept on this phone. Save it as a file to keep it, or delete it.",
       "delete": "Delete it",
       "deleteQ": "Delete the kept data?",
       "deleteBody": "Only do this once it's saved as a file, or you're sure you don't need it."
@@ -547,7 +547,7 @@
   },
   "fix": {
     "title": "Balance fix",
-    "about": "A correction so Tally matches what you really had. It isn’t counted as spending or income.",
+    "about": "A correction so AppTrackerProgress matches what you really had. It isn’t counted as spending or income.",
     "delete": "Delete this fix",
     "deleted": "Fix deleted"
   },
@@ -875,7 +875,7 @@
   },
   "restore": {
     "btn": "Restore from backup",
-    "notBackup": "That isn't a Tally backup file",
+    "notBackup": "That isn't a AppTrackerProgress backup file",
     "unreadable": "That backup couldn't be read",
     "accounts_one": "{{count}} account",
     "accounts_other": "{{count}} accounts",
@@ -887,7 +887,7 @@
     "bodySaved": "This phone's data will be replaced by the backup's: {{accounts}} and {{entries}}, saved {{when}}.",
     "lost_one": "{{count}} item in it can't be read and will be left out.",
     "lost_other": "{{count}} items in it can't be read and will be left out.",
-    "newer": "It was made by a newer version of Tally: update Tally first so nothing is left out.",
+    "newer": "It was made by a newer version of AppTrackerProgress: update AppTrackerProgress first so nothing is left out.",
     "ok": "Restore",
     "done": "Backup restored",
     "other": "Choose another file",
@@ -922,18 +922,18 @@
   "native": {
     "err": {
       "no_folder": "No folder is chosen.",
-      "not_ready": "Tally's copy of your data isn't ready yet. Try again in a moment.",
+      "not_ready": "AppTrackerProgress's copy of your data isn't ready yet. Try again in a moment.",
       "nothing": "There's nothing to back up yet.",
       "unwritable": "The folder can't be written to.",
       "write_failed": "The backup couldn't be written.",
       "saved_temp": "The backup was saved as \"{{file}}\".",
-      "no_access": "Tally can't open the backup folder any more.",
+      "no_access": "AppTrackerProgress can't open the backup folder any more.",
       "folder_gone": "The backup folder can't be found.",
       "no_file": "There's no \"{{file}}\" in the backup folder.",
       "read_failed": "The backup file can't be read.",
-      "keep_access": "Tally can't keep access to that folder. Pick another one.",
-      "not_backup": "That isn't a Tally backup file",
-      "too_big": "That file is too big to be a Tally backup",
+      "keep_access": "AppTrackerProgress can't keep access to that folder. Pick another one.",
+      "not_backup": "That isn't a AppTrackerProgress backup file",
+      "too_big": "That file is too big to be a AppTrackerProgress backup",
       "cant_read": "Couldn't read that file",
       "no_picker": "No file picker on this phone",
       "no_folder_picker": "This phone has no folder picker, so auto backup can't be set up."
@@ -962,5 +962,41 @@
   "suggest": {
     "removeName": "Remove “{{name}}” from suggestions",
     "removed": "Removed “{{name}}” from suggestions"
+  },
+  "cloud": {
+    "title": "Account",
+    "accountBtn": "Account",
+    "signIn": "Sign in",
+    "register": "Create account",
+    "logout": "Sign out",
+    "username": "Username",
+    "usernamePh": "Your name",
+    "email": "Email",
+    "emailPh": "you@example.com",
+    "password": "Password",
+    "passwordPh": "Minimum 6 characters",
+    "syncNow": "Sync now",
+    "pull": "Restore from cloud",
+    "backup": "Save cloud backup",
+    "notConfigured": "Account service is not configured yet.",
+    "signedInAs": "Signed in as {{name}}",
+    "subtitle": "Manage your money with clarity.",
+    "authOk": "Welcome back",
+    "loggedOut": "Signed out",
+    "syncOk": "Data synced",
+    "pullOk": "Data restored",
+    "backupOk": "Cloud backup saved",
+    "badInput": "Enter a valid email and password (min 6 characters).",
+    "badUsername": "Enter a username (min 2 characters).",
+    "noShell": "Account access is available in the Android app.",
+    "lastSync": "Last sync: {{when}}",
+    "never": "Not yet",
+    "slow": "The cloud didn't answer in time.",
+    "unsynced": {
+      "title": "Latest changes not uploaded",
+      "text": "{{reason}} Signing out removes the notebook from this phone, so changes not uploaded yet would be lost."
+    },
+    "logoutAnyway": "Sign out anyway",
+    "saveThenLogout": "Save a copy, then sign out"
   }
 }

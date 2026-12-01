@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
     private boolean asking;
 
     private WebView web;
+    private FirebaseManager firebase;
     /** Holds the WebView; padded for the system bars and keyboard, since Android 15 draws apps edge to edge. */
     private FrameLayout root;
     /** True once the page has installed its window.tally* hooks (Android.ready); calls made before wait in queued. */
@@ -119,6 +120,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         live = this;
+        firebase = new FirebaseManager(this);
         // answers that arrived while the activity was being recreated; a fresh launch (Tally was closed) drops them
         if (savedInstanceState != null) queued.addAll(orphans);
         orphans.clear();
@@ -1035,6 +1037,53 @@ public class MainActivity extends Activity {
                     callPage("window.tallySaved&&window.tallySaved(false)");
                 }
             });
+        }
+
+        @JavascriptInterface
+        public String cloudStatus() {
+            return firebase != null ? firebase.getStatusJson() : "{\"configured\":false,\"signedIn\":false}";
+        }
+
+        @JavascriptInterface
+        public void cloudRegister(final String username, final String email, final String password) {
+            if (firebase == null) return;
+            firebase.register(username, email, password, json ->
+                    deliver("window.tallyCloudAuth&&window.tallyCloudAuth(" + JSONObject.quote(json) + ")"));
+        }
+
+        @JavascriptInterface
+        public void cloudLogin(final String email, final String password) {
+            if (firebase == null) return;
+            firebase.login(email, password, json ->
+                    deliver("window.tallyCloudAuth&&window.tallyCloudAuth(" + JSONObject.quote(json) + ")"));
+        }
+
+        @JavascriptInterface
+        public void cloudLogout() {
+            if (firebase == null) return;
+            firebase.logout(json ->
+                    deliver("window.tallyCloudAuth&&window.tallyCloudAuth(" + JSONObject.quote(json) + ")"));
+        }
+
+        @JavascriptInterface
+        public void cloudPush(final String stateJson) {
+            if (firebase == null) return;
+            firebase.pushState(stateJson, json ->
+                    deliver("window.tallyCloudSync&&window.tallyCloudSync(" + JSONObject.quote(json) + ")"));
+        }
+
+        @JavascriptInterface
+        public void cloudPull() {
+            if (firebase == null) return;
+            firebase.pullState(json ->
+                    deliver("window.tallyCloudPull&&window.tallyCloudPull(" + JSONObject.quote(json) + ")"));
+        }
+
+        @JavascriptInterface
+        public void cloudBackup(final String stateJson, final String summaryJson) {
+            if (firebase == null) return;
+            firebase.saveBackup(stateJson, summaryJson, json ->
+                    deliver("window.tallyCloudBackup&&window.tallyCloudBackup(" + JSONObject.quote(json) + ")"));
         }
     }
 }

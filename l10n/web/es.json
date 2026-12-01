@@ -124,14 +124,14 @@
     "at": "Copia diaria a las",
     "on": "Copia automática activada · cada día a las {{time}}",
     "found": {
-      "title": "Esta carpeta ya tiene una copia de Tally",
+      "title": "Esta carpeta ya tiene una copia de AppTrackerProgress",
       "body": "¿Restaurarla en este teléfono, o sobrescribirla con los datos de este teléfono?",
       "overwriteQ": "¿Sobrescribir esta copia?",
       "overwriteBody": "Los datos de esta copia se perderán, reemplazados por los de este teléfono."
     },
     "badFile": {
-      "title": "Tally no puede leer la copia de esta carpeta",
-      "cantRead": "Puede estar dañada o haberse hecho con una versión más reciente de Tally.",
+      "title": "AppTrackerProgress no puede leer la copia de esta carpeta",
+      "cantRead": "Puede estar dañada o haberse hecho con una versión más reciente de AppTrackerProgress.",
       "other": "Elegir otra carpeta",
       "overwriteBody": "No se puede leer, así que se perderá lo que contenga."
     },
@@ -140,12 +140,12 @@
     "done": "Copia hecha",
     "lostAsk": {
       "title": "La copia automática no llega a su carpeta",
-      "body": "En un teléfono nuevo, o después de reinstalar, Tally necesita que vuelvas a elegir la carpeta de copias. Hasta entonces no se hace ninguna copia.",
+      "body": "En un teléfono nuevo, o después de reinstalar, AppTrackerProgress necesita que vuelvas a elegir la carpeta de copias. Hasta entonces no se hace ninguna copia.",
       "ok": "Elegir carpeta"
     },
     "nudge": {
       "title": "¿Proteger tus datos?",
-      "body": "Activa la copia diaria: Tally guarda una copia en una carpeta que elijas, para no perder nada si pierdes el teléfono.",
+      "body": "Activa la copia diaria: AppTrackerProgress guarda una copia en una carpeta que elijas, para no perder nada si pierdes el teléfono.",
       "ok": "Activar"
     },
     "overwrite": "Sobrescribir"
@@ -153,7 +153,7 @@
   "data": {
     "saveFailed": {
       "title": "No se pudo guardar en este teléfono",
-      "body": "El espacio de Tally en este teléfono está lleno o bloqueado, así que este cambio podría perderse al cerrar Tally. Guarda ahora un archivo de copia para no perder nada."
+      "body": "El espacio de AppTrackerProgress en este teléfono está lleno o bloqueado, así que este cambio podría perderse al cerrar AppTrackerProgress. Guarda ahora un archivo de copia para no perder nada."
     },
     "unreadable": {
       "title": "No se pudieron abrir tus datos guardados",
@@ -162,7 +162,7 @@
     },
     "kept": {
       "title": "Datos ilegibles conservados",
-      "body": "Los datos guardados que Tally no pudo abrir se conservan en este teléfono. Guárdalos como archivo para conservarlos, o elimínalos.",
+      "body": "Los datos guardados que AppTrackerProgress no pudo abrir se conservan en este teléfono. Guárdalos como archivo para conservarlos, o elimínalos.",
       "delete": "Eliminarlos",
       "deleteQ": "¿Eliminar los datos conservados?",
       "deleteBody": "Hazlo solo cuando ya estén guardados como archivo, o si tienes claro que no los necesitas."
@@ -552,7 +552,7 @@
   },
   "fix": {
     "title": "Ajuste de saldo",
-    "about": "Una corrección para que Tally coincida con lo que tenías de verdad. No cuenta como gasto ni como ingreso.",
+    "about": "Una corrección para que AppTrackerProgress coincida con lo que tenías de verdad. No cuenta como gasto ni como ingreso.",
     "delete": "Eliminar este ajuste",
     "deleted": "Ajuste eliminado"
   },
@@ -594,7 +594,7 @@
     "removedCats": "Quitadas · toca para recuperar",
     "data": "Tus datos",
     "dataAuto": "Todo se queda en este teléfono, con una copia diaria en tu carpeta de copias.",
-    "dataLocal": "Todo se queda en este teléfono. Al desinstalar Tally se borra, así que haz una copia.",
+    "dataLocal": "Todo se queda en este teléfono. Al desinstalar AppTrackerProgress se borra, así que haz una copia.",
     "export": "Exportar movimientos (CSV)",
     "wipe": "Eliminar todos los datos",
     "about": "Acerca de",
@@ -889,7 +889,7 @@
   },
   "restore": {
     "btn": "Restaurar desde copia",
-    "notBackup": "Ese archivo no es una copia de Tally",
+    "notBackup": "Ese archivo no es una copia de AppTrackerProgress",
     "unreadable": "No se pudo leer esa copia",
     "accounts_one": "{{count}} cuenta",
     "accounts_many": "{{count}} cuentas",
@@ -904,7 +904,7 @@
     "lost_one": "{{count}} elemento no se puede leer y se dejará fuera.",
     "lost_many": "{{count}} elementos no se pueden leer y se dejarán fuera.",
     "lost_other": "{{count}} elementos no se pueden leer y se dejarán fuera.",
-    "newer": "La hizo una versión más nueva de Tally: actualiza Tally primero para no dejar nada fuera.",
+    "newer": "La hizo una versión más nueva de AppTrackerProgress: actualiza AppTrackerProgress primero para no dejar nada fuera.",
     "ok": "Restaurar",
     "done": "Copia restaurada",
     "other": "Elegir otro archivo",
@@ -939,18 +939,18 @@
   "native": {
     "err": {
       "no_folder": "No hay ninguna carpeta elegida.",
-      "not_ready": "Los datos de Tally aún no están listos. Vuelve a intentarlo en un momento.",
+      "not_ready": "Los datos de AppTrackerProgress aún no están listos. Vuelve a intentarlo en un momento.",
       "nothing": "Aún no hay nada que copiar.",
       "unwritable": "No se puede escribir en la carpeta.",
       "write_failed": "No se pudo escribir la copia.",
       "saved_temp": "La copia se guardó como “{{file}}”.",
-      "no_access": "Tally ya no puede abrir la carpeta de copias.",
+      "no_access": "AppTrackerProgress ya no puede abrir la carpeta de copias.",
       "folder_gone": "No se encuentra la carpeta de copias.",
       "no_file": "No hay ningún “{{file}}” en la carpeta de copias.",
       "read_failed": "No se puede leer el archivo de copia.",
-      "keep_access": "Tally no puede mantener el acceso a esa carpeta. Elige otra.",
-      "not_backup": "Ese archivo no es una copia de Tally",
-      "too_big": "Ese archivo es demasiado grande para ser una copia de Tally",
+      "keep_access": "AppTrackerProgress no puede mantener el acceso a esa carpeta. Elige otra.",
+      "not_backup": "Ese archivo no es una copia de AppTrackerProgress",
+      "too_big": "Ese archivo es demasiado grande para ser una copia de AppTrackerProgress",
       "cant_read": "No se pudo leer ese archivo",
       "no_picker": "Este teléfono no tiene selector de archivos",
       "no_folder_picker": "Este teléfono no tiene selector de carpetas, así que no se puede configurar la copia automática."
@@ -979,5 +979,41 @@
   "suggest": {
     "removeName": "Quitar «{{name}}» de las sugerencias",
     "removed": "«{{name}}» quitado de las sugerencias"
+  },
+  "cloud": {
+    "title": "Cuenta",
+    "accountBtn": "Cuenta",
+    "signIn": "Iniciar sesión",
+    "register": "Registrarse",
+    "logout": "Cerrar sesión",
+    "username": "Nombre de usuario",
+    "usernamePh": "Tu nombre",
+    "email": "Correo electrónico",
+    "emailPh": "tu@correo.com",
+    "password": "Contraseña",
+    "passwordPh": "Mínimo 6 caracteres",
+    "syncNow": "Sincronizar ahora",
+    "pull": "Restaurar datos",
+    "backup": "Guardar respaldo en la nube",
+    "notConfigured": "El servicio de cuentas aún no está configurado.",
+    "signedInAs": "Sesión iniciada como {{name}}",
+    "subtitle": "Controla tus finanzas con claridad.",
+    "authOk": "Sesión iniciada",
+    "loggedOut": "Sesión cerrada",
+    "syncOk": "Datos sincronizados",
+    "pullOk": "Datos restaurados",
+    "backupOk": "Respaldo guardado en la nube",
+    "badInput": "Ingresa un correo válido y contraseña (mínimo 6 caracteres).",
+    "badUsername": "Ingresa un nombre de usuario (mínimo 2 caracteres).",
+    "noShell": "El acceso con cuenta funciona desde la app Android.",
+    "lastSync": "Última sincronización: {{when}}",
+    "never": "Aún no",
+    "slow": "La nube no respondió a tiempo.",
+    "unsynced": {
+      "title": "Últimos cambios sin subir",
+      "text": "{{reason}} Al cerrar sesión el cuaderno se borra de este teléfono, así que los cambios aún no subidos se perderían."
+    },
+    "logoutAnyway": "Cerrar sesión igual",
+    "saveThenLogout": "Guardar copia y cerrar sesión"
   }
 }

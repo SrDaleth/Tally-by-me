@@ -41,7 +41,8 @@ function stopRepeat() {
 function pressStart(x, y, target) {
   swallowClick = false;
   const layer = !!($("#sheet").innerHTML || $("#pop").innerHTML);
-  sw = !layer && target.closest("#ring") ? { x, y } : null;
+  const stage = !layer && V.screen === "home" ? target.closest(".ringstage") : null;
+  sw = stage ? { x, y, dx: 0, locked: null, track: stage.querySelector(".ringtrack") } : null;
   smSw = target.closest("#sm .smchart:not(.smy)") ? { x, y } : null; // the year's bars scroll sideways instead
   /* holding the calculator's ⌫ keeps deleting (a quick tap is still one delete, through the click) */
   const bs = CALC && target.closest('.calc [data-act="calc-key"][data-v="⌫"]');
@@ -116,6 +117,29 @@ function pressStart(x, y, target) {
   );
 }
 function pressMove(x, y, ev) {
+  if (sw && !(LP && LP.active)) {
+    const dx = x - sw.x,
+      dy = y - sw.y;
+    if (!sw.locked && Math.hypot(dx, dy) > 8) {
+      if (Math.abs(dx) > Math.abs(dy) * 1.15) {
+        sw.locked = "x";
+        swallowNextClick();
+        if (sw.track) sw.track.classList.add("dragging");
+      } else {
+        sw = null;
+      }
+    }
+    if (sw && sw.locked === "x") {
+      if (ev.cancelable) ev.preventDefault();
+      sw.dx = dx;
+      const shift = dx < 0 && !canNext() ? dx * 0.25 : dx;
+      if (sw.track) {
+        sw.track.style.transform = "translate3d(" + shift.toFixed(1) + "px,0,0)";
+        sw.track.style.opacity = String(Math.max(0.45, 1 - Math.abs(shift) / 360));
+      }
+      return;
+    }
+  }
   if (!LP) return;
   if (LP.kind === "repeat") {
     const r = LP.key.getBoundingClientRect();
@@ -154,26 +178,37 @@ function pressMove(x, y, ev) {
   dragMove(x, y);
 }
 function pressEnd(x, y) {
-  if (sw && x != null) {
-    const dx = x - sw.x,
-      dy = y - sw.y;
+  if (sw) {
+    const dx = x != null ? x - sw.x : sw.dx,
+      dy = y != null ? y - sw.y : 0;
+    if (sw.track) sw.track.classList.remove("dragging");
     if (
       !(LP && LP.active) &&
-      Math.abs(dx) > 60 &&
-      Math.abs(dy) < 50 &&
+      (sw.locked === "x" || (Math.abs(dx) > 60 && Math.abs(dy) < 50)) &&
       V.screen === "home" &&
       !$("#sheet").innerHTML &&
       !$("#pop").innerHTML
     ) {
-      if (dx > 0) {
+      if (dx > 55) {
+        RING_SLIDE = "prev";
         shiftPeriod(-1);
         render();
         buzz("tick");
-      } else if (canNext()) {
+        sw = null;
+        return;
+      }
+      if (dx < -55 && canNext()) {
+        RING_SLIDE = "next";
         shiftPeriod(1);
         render();
         buzz("tick");
+        sw = null;
+        return;
       }
+    }
+    if (sw.track) {
+      sw.track.style.transform = "";
+      sw.track.style.opacity = "";
     }
   }
   sw = null;
@@ -544,12 +579,12 @@ document.addEventListener("mousedown", e => {
   pressStart(e.clientX, e.clientY, e.target);
 });
 document.addEventListener("mousemove", e => {
-  if (LP && !fromTouch()) pressMove(e.clientX, e.clientY, e);
+  if ((LP || sw) && !fromTouch()) pressMove(e.clientX, e.clientY, e);
 });
-document.addEventListener("mouseup", () => {
+document.addEventListener("mouseup", e => {
   if (!fromTouch()) {
     pressOff();
-    pressEnd(null, null);
+    pressEnd(e.clientX, e.clientY);
   }
 });
 document.addEventListener(

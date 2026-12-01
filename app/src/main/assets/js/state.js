@@ -485,6 +485,7 @@ function save() {
     else setTimeout(saveFailed);
   }
   mirrorSoon();
+  if (typeof cloudAutoSync === "function") cloudAutoSync();
 }
 const saveFailed = () =>
   askDialog(T("data.saveFailed.title"), T("data.saveFailed.body"), T("backup.save"), () => saveBackup(), {

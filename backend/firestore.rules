@@ -1,0 +1,124 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function validAmount(val) {
+      return (val is int || val is float) && val >= 0 && val < 1000000000000000;
+    }
+
+    // Montos con signo: un ajuste de saldo (adjust) puede ser negativo
+    function validSigned(val) {
+      return (val is int || val is float) && val > -1000000000000000 && val < 1000000000000000;
+    }
+
+    // Campo opcional: si viene, debe ser texto valido
+    function optStr(data, key, minLen, maxLen) {
+      return !(key in data) || validStr(data[key], minLen, maxLen);
+    }
+
+    function validCurrency(val) {
+      return val is string && val.matches('^[A-Z]{3}$');
+    }
+
+    // Perfil del usuario
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && optStr(request.resource.data, 'username', 2, 40)
+        && optStr(request.resource.data, 'email', 3, 120);
+      allow delete: if false;
+
+      // Configuracion del cuaderno (settings)
+      match /meta/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Cuentas (efectivo, banco, tarjeta, billetera, etc.)
+      match /accounts/{accountId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validStr(request.resource.data.name, 1, 80)
+          && validCurrency(request.resource.data.currency);
+        allow delete: if isOwner(userId);
+      }
+
+      // Categorias de ingresos y gastos
+      match /categories/{categoryId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validStr(request.resource.data.name, 1, 60)
+          && request.resource.data.kind in ['out', 'in'];
+        allow delete: if isOwner(userId);
+      }
+
+      // Transacciones: los tipos que usa la app (gasto, ingreso, transferencia, prestamo, ajuste con signo)
+      match /transactions/{txnId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.type in ['expense', 'income', 'transfer', 'loan', 'adjust']
+          && validSigned(request.resource.data.amount)
+          && validStr(request.resource.data.date, 10, 10);
+        allow delete: if isOwner(userId);
+      }
+
+      // Prestamos otorgados y recibidos
+      match /loans/{loanId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.kind in ['borrow', 'lend'];
+        allow delete: if isOwner(userId);
+      }
+
+      // Activos y patrimonio
+      match /assets/{assetId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validStr(request.resource.data.name, 1, 80)
+          && validSigned(request.resource.data.value);
+        allow delete: if isOwner(userId);
+      }
+
+      // Presupuestos mensuales por categoria
+      match /budgets/{budgetId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validStr(request.resource.data.catId, 1, 64)
+          && validStr(request.resource.data.month, 7, 7)
+          && validAmount(request.resource.data.limit);
+        allow delete: if isOwner(userId);
+      }
+
+      // Respaldos completos en la nube
+      match /backups/{backupId} {
+        allow read, create: if isOwner(userId);
+        allow update, delete: if isOwner(userId);
+      }
+
+      // Bitacora de auditoria (append-only desde cliente autenticado o Cloud Functions)
+      match /audit_logs/{logId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && validStr(request.resource.data.action, 2, 60);
+        allow update, delete: if false;
+      }
+    }
+
+    // Denegar cualquier otra ruta por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

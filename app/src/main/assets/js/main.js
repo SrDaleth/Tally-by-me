@@ -4,6 +4,7 @@
 "use strict";
 
 loadState();
+cloudRefresh();
 homePeriod();
 applyTextScale();
 readSys();
@@ -15,6 +16,11 @@ syncReminders();
 syncWidget();
 syncBackup();
 mirrorNow();
+/* signed in, but the notebook on the phone isn't this account's yet (a fetch cut short): fetch it again */
+if (CLOUD.signedIn && localOwner() !== CLOUD.uid) {
+  cloudClaim();
+  render();
+} else if (cloudDirty()) cloudPushNow(true); // changes left over from last time (closed before they went up)
 if (unreadable)
   askDialog(
     T("data.unreadable.title"),
@@ -23,7 +29,7 @@ if (unreadable)
     () => saveOut("tally-unreadable-" + today() + ".json", "application/json", unreadable),
     { cancel: T("common.notNow") }
   );
-else if (!permsIntro()) backupNudge();
+else if (!authRequired() && !permsIntro()) backupNudge();
 /* follow the phone's light/dark switch */
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   applyTheme();
@@ -41,7 +47,14 @@ Object.assign(window, {
   tallyAutoBackup: onAutoBackup,
   tallyBackedUp: onBackedUp,
   tallyPerms: onPerms,
-  tallyPause: flushMirror,
+  tallyPause: () => {
+    flushMirror();
+    cloudFlush();
+  },
+  tallyCloudAuth: onCloudAuth,
+  tallyCloudSync: onCloudSync,
+  tallyCloudPull: onCloudPull,
+  tallyCloudBackup: onCloudBackup,
 });
 /* the page is drawn: the shell ends its launch screen (the logo). Called right away, not from requestAnimationFrame,
    which a still-hidden WebView may never run. */

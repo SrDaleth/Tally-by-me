@@ -22,3 +22,21 @@ tally-backup*.json
 # leftovers of applying a patch: never part of the app
 *.orig
 *.rej
+
+# Firebase: the project's config and keys stay on this machine (the build applies Firebase only when
+# app/google-services.json exists; backend/.firebaserc.example is the template for .firebaserc)
+google-services.json
+backend/.firebaserc
+backend/.firebase/
+backend/functions/node_modules/
+.env
+.env.*
+!.env.example
+*-service-account*.json
+serviceAccount*.json
+firebase-debug*.log
+firestore-debug*.log
+emulator-data/
+
+# Claude Code: personal permissions and local settings
+.claude/settings.local.json

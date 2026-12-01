@@ -18,6 +18,14 @@ interface TallyBridge {
   is24h(): boolean;
   keepState(seq: number, json: string): void;
   keptState(): string;
+  /* account and cloud sync (FirebaseManager.java); answers come back through window.tallyCloud* */
+  cloudStatus(): string;
+  cloudRegister(username: string, email: string, password: string): void;
+  cloudLogin(email: string, password: string): void;
+  cloudLogout(): void;
+  cloudPush(stateJson: string): void;
+  cloudPull(): void;
+  cloudBackup(stateJson: string, summaryJson: string): void;
   keptStatus(seq: number): number;
   openSetting(kind: string): void;
   permsIntro(): boolean;

@@ -40,6 +40,7 @@
     "../app/src/main/assets/js/bridge.js",
     "../app/src/main/assets/js/backup.js",
     "../app/src/main/assets/js/gestures.js",
+    "../app/src/main/assets/js/auth.js",
     "../app/src/main/assets/js/events.js",
     "../app/src/main/assets/js/main.js"
   ]

@@ -443,6 +443,10 @@ const keepPermsUp = () => {
 /* "add:out|in|tr" from the widget's quick add, "loan:<id>[:pay|:due]" from a reminder, "check" from the balance check,
    "backup" from a failed auto backup (window.tallyOpen) */
 function openFromNative(s) {
+  if (typeof authRequired === "function" && authRequired()) {
+    render();
+    return;
+  }
   const [k, id, pay] = String(s || "").split(":");
   if (k === "add") {
     /* from the widget's quick add: today, on Home */
@@ -508,6 +512,7 @@ function saveOut(name, mime, text, then) {
    then a selection, then the Archived screen goes back to History and another screen goes Home. False when there is
    nothing left to close (then the app closes). */
 function goBack() {
+  if (typeof authRequired === "function" && authRequired()) return false;
   if ($("#pop").innerHTML) {
     closePop();
     return true;

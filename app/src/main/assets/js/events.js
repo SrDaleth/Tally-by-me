@@ -46,6 +46,10 @@ document.addEventListener(
     if (!el) return;
     const act = el.dataset.act,
       v = el.dataset.v;
+    if (typeof authRequired === "function" && authRequired() && act !== "cloud-mode" && act !== "cloud-submit") {
+      render();
+      return;
+    }
     if (act === "sheet-bg") {
       if (bgTap(ev, el)) closeSheet();
       return;
@@ -133,6 +137,44 @@ document.addEventListener(
         break;
       case "asset-del":
         deleteAsset();
+        break;
+      case "cloud-open":
+        authSheet();
+        break;
+      case "cloud-mode":
+        if (authRequired()) {
+          CLOUD.mode = v === "register" ? "register" : "login";
+          render();
+        } else authSheet(v);
+        break;
+      case "cloud-submit":
+        submitAuth();
+        break;
+      case "cloud-push":
+        cloudPushNow(false);
+        break;
+      case "cloud-pull":
+        cloudPullNow();
+        break;
+      case "cloud-backup":
+        cloudBackupNow();
+        break;
+      case "cloud-logout":
+        cloudLogoutNow();
+        break;
+      case "ring-prev":
+        RING_SLIDE = "prev";
+        shiftPeriod(-1);
+        render();
+        buzz("tick");
+        break;
+      case "ring-next":
+        if (canNext()) {
+          RING_SLIDE = "next";
+          shiftPeriod(1);
+          render();
+          buzz("tick");
+        }
         break;
       case "rem-daily":
         toggleReminder("daily");

@@ -5,6 +5,7 @@
 "use strict";
 
 let FLIP = null;
+let RING_SLIDE = "";
 /* Window size classes (Material 3), the same widths as the @media rules in css/app.css: below 600px (phones) the
    bottom bar and one column; from 600px a side rail; from 840px Home, Assets and Liabilities in two panes. A phone
    held sideways gets the rail and two panes too, with the ring alone on the left (body.land) */
@@ -138,6 +139,13 @@ function drawThrough(root, id) {
 function drawScreen() {
   const app = $("#app");
   RBC = LPC = null;
+  if (typeof authRequired === "function" && authRequired()) {
+    document.body.classList.remove("hasnav", "wide", "land");
+    document.body.classList.toggle("rail", innerWidth >= RAIL_AT);
+    $("#nav").innerHTML = "";
+    app.innerHTML = authScreenView();
+    return;
+  }
   if (V.screen !== drawnScreen || V.sel || (V.open && !entry(V.open))) V.open = ""; // an opened row: that screen, that entry
   if (!histLike()) {
     V.sel = null;
@@ -226,7 +234,7 @@ function homeView() {
   /* every account archived: not a new notebook, so a way back to them */
   if (!act.length && S.accounts.length)
     return (
-      tabBar("Tally") +
+      tabBar("AppTrackerProgress") +
       '<div class="welcome"><div class="big">🗄️</div><h2>' +
       TH("home.allArchived") +
       "</h2><p>" +
@@ -241,9 +249,10 @@ function homeView() {
     );
   if (!act.length) {
     return (
-      '<header class="appbar"><h1>Tally</h1>' +
+      '<header class="appbar"><h1>AppTrackerProgress</h1>' +
+      accountBtn() +
       settingsBtn() +
-      "</header>" + // a new notebook: only Settings is of use
+      "</header>" + // a new notebook: only Account & Settings are of use
       '<div class="welcome"><div class="big">📒</div><h2>' +
       TH("welcome.title") +
       "</h2><p>" +
@@ -348,6 +357,26 @@ function homeView() {
   spent = rnd(spent);
   const got = gotIn(cur, ps, pe);
   const ring = ringHTML(outCats(), { mode: "home", by, spent, got, cur });
+  const slideCls = RING_SLIDE ? " enter-" + RING_SLIDE : "";
+  RING_SLIDE = "";
+  const ringStage =
+    '<div class="ringstage"><div class="ringtrack' +
+    slideCls +
+    '">' +
+    ring +
+    '<div class="ringnav"><button class="ringnav-btn" data-act="ring-prev" aria-label="' +
+    TH("common.previous") +
+    '">' +
+    ic("left") +
+    '</button><span class="ringnav-label">' +
+    esc(periodLabel()) +
+    '</span><button class="ringnav-btn" data-act="ring-next" aria-label="' +
+    TH("common.next") +
+    '"' +
+    (canNext() ? "" : " disabled") +
+    ">" +
+    ic("right") +
+    "</button></div></div></div>";
 
   const n = histRows(periodTxns()).length; // a fee is part of its entry
   if (!atHomePeriod()) {
@@ -389,8 +418,8 @@ function homeView() {
     "</button></div>";
   /* one column: ring, then the buttons; tablet: ring and buttons | the rest; sideways phone: the ring, the full height
      of the screen | the app bar, buttons and the rest, the ring staying in view while the right side scrolls */
-  if (!wide) return top + ring + h;
-  return document.body.classList.contains("land") ? panes(ring, top + h + side, "home") : top + panes(ring + h, side);
+  if (!wide) return top + ringStage + h;
+  return document.body.classList.contains("land") ? panes(ringStage, top + h + side, "home") : top + panes(ringStage + h, side);
 }
 /* the Home balance card: from the Balance check time on, while that reminder is on, until confirmed today; opened from
    its notification (checkAsked = that day), it shows whatever the time */
@@ -441,6 +470,12 @@ function checkCard(b, cur) {
 /* Search (on every tab: Home, Assets, Liabilities), History + Settings, always one tap away in the top bar */
 const searchBtn = () =>
   '<button class="icon" data-act="search-open" aria-label="' + TH("search.title") + '">' + ic("search") + "</button>";
+const accountBtn = () =>
+  '<button class="icon" data-act="cloud-open" aria-label="' +
+  TH("cloud.accountBtn") +
+  '">' +
+  ic("account") +
+  "</button>";
 const settingsBtn = () =>
   '<button class="icon" data-act="go" data-v="settings" aria-label="' +
   TH("settings.title") +
@@ -449,6 +484,7 @@ const settingsBtn = () =>
   "</button>";
 const topIcons = search =>
   (search ? searchBtn() : "") +
+  accountBtn() +
   '<button class="icon" data-act="go" data-v="history" aria-label="' +
   TH("common.history") +
   '">' +
@@ -1497,14 +1533,14 @@ function settingsView() {
     ICONS.local_cafe[0] +
     '"/></svg>' +
     TH("settings.support") +
-    '</a><div class="gap"></div><p class="muted small" style="margin:0 4px;text-align:center">Tally' +
+    '</a><div class="gap"></div><p class="muted small" style="margin:0 4px;text-align:center">AppTrackerProgress' +
     (ver ? " · " + TH("settings.version", { version: ver }) : "") +
     "<br>" +
     TH("settings.by", { name: { html: '<a href="https://github.com/IamAndelib">IamAndelib</a>' } }) +
     '<br><a href="https://github.com/IamAndelib/Tally-android">' +
     TH("settings.source") +
     "</a></p>";
-  return '<div class="hpin">' + subBar(T("settings.title")) + "</div>" + h + "</div>";
+  return '<div class="hpin">' + subBar(T("settings.title")) + "</div>" + cloudSettingsHtml() + h + "</div>";
 }
 /* where "Buy me a coffee" (Settings → About) leads: Tally's Ko-fi page, opened in the browser (MainActivity sends web
    links there), so Tally itself stays offline; the repository's Sponsor button (.github/FUNDING.yml) leads there too */
