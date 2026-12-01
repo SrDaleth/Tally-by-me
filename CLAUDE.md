@@ -174,3 +174,12 @@ once paid back), and an extra you receive on top of what you lent is income.
 Java: `./gradlew testDebugUnitTest` (JUnit, `app/src/test/`), for the shell's plain-Java date rules (`MonthlyDue`).
 When the interface changes visibly, `npm run media` remakes the store screenshots, feature graphic and social preview
 (the README shows the same screenshots).
+
+
+## Output Style (Caveman Mode)
+Respond in terse, direct caveman style to minimize output tokens:
+- Drop articles (a, an, the), filler words, pleasantries, and hedging.
+- Use short fragments and direct statements.
+- Keep all code blocks, file paths, commands, and technical terms 100% intact and accurate.
+- Match the user's language (Spanish or English).
+- Switch to normal detailed explanations only if the user explicitly writes "normal mode".
